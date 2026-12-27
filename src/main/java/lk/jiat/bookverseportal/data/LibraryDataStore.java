@@ -39,56 +39,56 @@ public class LibraryDataStore {
     }
 
     private void loadBooks() {
-        books.add(new BookBean("B001", "Head First Servlets and JSP", "Bryan Basham",
-                "programming", "Book", 2008, 4, "978-0596516680",
-                "A practical guide to building Java web applications using Servlets and JSP."));
-        books.add(new BookBean("B002", "Effective Java", "Joshua Bloch",
-                "programming", "Book", 2018, 2, "978-0134685991",
-                "Best practices and proven patterns for writing clean, reliable Java code."));
-        books.add(new BookBean("B003", "Database System Concepts", "Abraham Silberschatz",
-                "database", "Book", 2019, 3, "978-0078022159",
-                "Core concepts of relational databases, SQL queries, normalization, and transactions."));
-        books.add(new BookBean("B004", "Modern Web Architecture Journal", "Dr. Kavindi Perera",
-                "programming", "Journal", 2025, 0, "ISSN-2471-8890",
-                "Academic papers covering layered web architecture, security, and scalability."));
-        books.add(new BookBean("B005", "Science Today Monthly", "Editorial Board",
-                "science", "Magazine", 2026, 6, "ISSN-1992-4412",
-                "Monthly digest of recent scientific discoveries, climate notes, and research briefs."));
-        books.add(new BookBean("B006", "Introduction to NoSQL Systems", "Sahan Jayawardena",
-                "database", "E-Resource", 2024, 5, "978-955-1204-31",
-                "Digital handbook explaining document, key-value, and graph database models."));
-        books.add(new BookBean("B007", "A Short History of Sri Lanka", "K. M. de Silva",
-                "history", "Book", 2014, 1, "978-955-8095-02",
-                "An accessible overview of Sri Lankan history from ancient kingdoms to modern times."));
-        books.add(new BookBean("B008", "The Silent Harbour", "M. R. Fernando",
-                "literature", "Book", 2022, 3, "978-955-4410-19",
-                "A quiet coastal novel following two generations living near a southern harbour town."));
+        books.add(new BookBean("B001", "Clean Code", "Robert C. Martin",
+                "programming", "Book", 2008, 4, "978-0132350884",
+                "Practical habits and guidelines for writing readable, maintainable software."));
+        books.add(new BookBean("B002", "Java: The Complete Reference", "Herbert Schildt",
+                "programming", "Book", 2021, 2, "978-1260463415",
+                "Comprehensive handbook covering core Java syntax, libraries, and modern language features."));
+        books.add(new BookBean("B003", "Fundamentals of Database Systems", "Ramez Elmasri",
+                "database", "Book", 2015, 3, "978-0133970777",
+                "Structured introduction to ER modeling, relational algebra, SQL, and database design."));
+        books.add(new BookBean("B004", "Software Craft Weekly", "K. Bandara",
+                "programming", "Journal", 2026, 0, "ISSN-2612-7741",
+                "Weekly peer notes on testing, refactoring, and dependable engineering practices."));
+        books.add(new BookBean("B005", "Popular Science Digest", "Vidya Media Desk",
+                "science", "Magazine", 2026, 5, "ISSN-1804-9120",
+                "Accessible monthly coverage of astronomy, ecology, and everyday applied science."));
+        books.add(new BookBean("B006", "Practical SQL Handbook", "Tharindu Jayasinghe",
+                "database", "E-Resource", 2025, 6, "978-955-2041-18",
+                "Digital workbook with worked examples for joins, indexing, and reporting queries."));
+        books.add(new BookBean("B007", "Ceylon Heritage Notes", "S. Wickramasinghe",
+                "history", "Book", 2019, 1, "978-955-6312-09",
+                "Collected essays documenting historic sites, trade routes, and local traditions."));
+        books.add(new BookBean("B008", "Gamperaliya (English Edition)", "Martin Wickramasinghe",
+                "literature", "Book", 2013, 3, "978-955-5520-44",
+                "Classic Sri Lankan novel portraying social change in a quiet southern village."));
     }
 
     private void loadMembers() {
-        members.add(new MemberBean("M001", "Nimal Perera", "nimal@bookverse.lk",
+        members.add(new MemberBean("M001", "Kavindu Madushanka", "kavindu@bookverse.lk",
                 "member123", "MEMBER", new String[]{"programming", "science"}));
-        members.add(new MemberBean("S001", "Amaya Silva", "staff@bookverse.lk",
+        members.add(new MemberBean("S001", "Dilini Rathnayake", "dilini@bookverse.lk",
                 "staff123", "STAFF", new String[]{"literature", "history"}));
     }
 
     private void loadReservations() {
-        reservations.add(new ReservationBean("R001", "M001", "Nimal Perera",
-                "B002", "Effective Java", "2026-12-12", "2026-12-26", "Borrowed"));
-        reservations.add(new ReservationBean("R002", "M001", "Nimal Perera",
-                "B003", "Database System Concepts", "2026-11-20", "2026-12-04", "Returned"));
+        reservations.add(new ReservationBean("R001", "M001", "Kavindu Madushanka",
+                "B002", "Java: The Complete Reference", "2026-12-12", "2026-12-26", "Borrowed"));
+        reservations.add(new ReservationBean("R002", "M001", "Kavindu Madushanka",
+                "B003", "Fundamentals of Database Systems", "2026-11-20", "2026-12-04", "Returned"));
     }
 
     private void loadAnnouncements() {
-        announcements.add(createAnnouncement("2026-12-18",
-                "Year-End Borrowing Schedule",
-                "Members may continue reserving online resources during the holiday week. Physical pickup resumes on January 2."));
-        announcements.add(createAnnouncement("2026-12-10",
-                "New E-Resources Added",
-                "Digital copies for database and software engineering courses are now available in the catalog."));
-        announcements.add(createAnnouncement("2026-12-01",
-                "Reminder on Due Dates",
-                "Please return borrowed books on time so other students can reserve them without delay."));
+        announcements.add(createAnnouncement("2026-12-22",
+                "Exam Week Extended Hours",
+                "Reading desks and the pickup counter remain open until 8:30 PM on weekdays during the semester exam period."));
+        announcements.add(createAnnouncement("2026-12-14",
+                "Print & Digital Copy Limits",
+                "Members may hold up to 5 active titles across print books, journals, and e-resources at the same time."));
+        announcements.add(createAnnouncement("2026-12-05",
+                "Weekend System Maintenance",
+                "Online holds may pause briefly on Sunday between 7:00 AM and 8:00 AM for routine catalogue indexing."));
     }
 
     private Map<String, String> createAnnouncement(String date, String title, String message) {

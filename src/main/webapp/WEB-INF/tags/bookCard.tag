@@ -7,39 +7,50 @@
 <%@ attribute name="detailsUrl" required="true" type="java.lang.String" %>
 <%@ attribute name="showDescription" required="false" type="java.lang.Boolean" %>
 
-<div class="flex flex-col h-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-4">
-    <div class="flex items-center justify-between gap-2 mb-2">
-        <span class="inline-block px-2 py-0.5 text-xs font-medium rounded bg-slate-100 text-slate-700 border border-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600">
-            <c:out value="${book.type}" />
-        </span>
-        <span class="text-xs text-slate-500 dark:text-slate-400">
-            <c:out value="${book.year}" />
-        </span>
+<c:set var="accentClass" value="border-l-emerald-800 dark:border-l-emerald-600" scope="page" />
+<c:choose>
+    <c:when test="${book.type eq 'Journal'}">
+        <c:set var="accentClass" value="border-l-amber-600 dark:border-l-amber-500" scope="page" />
+    </c:when>
+    <c:when test="${book.type eq 'Magazine'}">
+        <c:set var="accentClass" value="border-l-stone-500 dark:border-l-stone-400" scope="page" />
+    </c:when>
+    <c:when test="${book.type eq 'E-Resource'}">
+        <c:set var="accentClass" value="border-l-emerald-600 dark:border-l-emerald-500" scope="page" />
+    </c:when>
+</c:choose>
+
+<article class="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 border-l-4 ${accentClass} rounded p-4 flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4">
+    <div class="min-w-0 flex-1">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-stone-400 mb-1.5">
+            <span class="px-1.5 py-0.5 font-medium rounded border border-stone-200 bg-stone-100 text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                <c:out value="${book.type}" />
+            </span>
+            <span><c:out value="${categoryLabel}" /></span>
+            <span>&middot;</span>
+            <span><c:out value="${book.year}" /></span>
+        </div>
+
+        <h3 class="text-lg font-semibold text-stone-900 dark:text-stone-100 leading-snug">
+            <c:out value="${book.title}" />
+        </h3>
+
+        <p class="text-sm text-stone-600 dark:text-stone-300 mt-0.5">
+            <c:out value="${book.author}" />
+        </p>
+
+        <c:if test="${showDescription and not empty book.description}">
+            <p class="text-sm text-stone-500 dark:text-stone-400 mt-2 leading-relaxed">
+                <c:out value="${book.description}" />
+            </p>
+        </c:if>
     </div>
 
-    <h3 class="text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug mb-1">
-        <c:out value="${book.title}" />
-    </h3>
-
-    <p class="text-sm text-slate-600 dark:text-slate-300 mb-1">
-        <c:out value="${book.author}" />
-    </p>
-
-    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
-        <c:out value="${categoryLabel}" />
-    </p>
-
-    <c:if test="${showDescription}">
-        <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-3">
-            <c:out value="${book.description}" />
-        </p>
-    </c:if>
-
-    <div class="mt-auto pt-3 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-2">
+    <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-stone-100 dark:border-stone-800 w-full sm:w-auto">
         <bvt:statusBadge copies="${book.copies}" />
         <a href="<c:out value='${detailsUrl}' />"
-           class="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300 whitespace-nowrap">
-            View Details
+           class="px-3 py-1.5 text-xs font-medium rounded border border-emerald-800 text-emerald-800 hover:bg-emerald-800 hover:text-white dark:border-emerald-600 dark:text-emerald-300 dark:hover:bg-emerald-700 dark:hover:text-white whitespace-nowrap">
+            Open Item
         </a>
     </div>
-</div>
+</article>

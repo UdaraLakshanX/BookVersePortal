@@ -6,16 +6,16 @@
     <jsp:param name="activePage" value="" />
 </jsp:include>
 
-<div class="max-w-lg mx-auto bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg p-6 text-center">
+<div class="max-w-lg mx-auto bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 border-t-4 border-t-rose-700 rounded p-6 text-center">
     <c:if test="${pageContext.errorData.statusCode gt 0}">
-        <p class="text-sm font-mono font-semibold text-red-600 dark:text-red-400 mb-1">
+        <p class="text-xs font-mono font-semibold text-rose-700 dark:text-rose-400 mb-1">
             HTTP <c:out value="${pageContext.errorData.statusCode}" />
         </p>
     </c:if>
 
-    <h1 class="text-2xl font-semibold text-slate-900 dark:text-white mb-2">Something went wrong</h1>
+    <h1 class="text-2xl font-bold text-stone-900 dark:text-stone-100 mb-2">Unable to load page</h1>
 
-    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">
+    <p class="text-sm text-stone-600 dark:text-stone-300 mb-4">
         <c:choose>
             <c:when test="${not empty requestScope.errorMessage}">
                 <c:out value="${requestScope.errorMessage}" />
@@ -24,25 +24,25 @@
                 <c:out value="${pageContext.exception.message}" />
             </c:when>
             <c:otherwise>
-                The page you requested could not be displayed. Please try again or return to the home page.
+                The requested library page could not be opened. Return home or browse the book list.
             </c:otherwise>
         </c:choose>
     </p>
 
     <c:if test="${not empty pageContext.errorData.requestURI}">
-        <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mb-6 break-all">
+        <p class="text-xs font-mono text-stone-500 dark:text-stone-400 mb-6 break-all">
             Path: <c:out value="${pageContext.errorData.requestURI}" />
         </p>
     </c:if>
 
     <div class="flex flex-wrap items-center justify-center gap-3">
         <a href="${pageContext.request.contextPath}/index.jsp"
-           class="px-4 py-2 rounded-md bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700">
+           class="px-4 py-2 rounded bg-emerald-800 hover:bg-emerald-900 dark:bg-emerald-700 text-white text-sm font-medium">
             Back to Home
         </a>
         <a href="${pageContext.request.contextPath}/library?action=books"
-           class="px-4 py-2 rounded-md border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-sm hover:bg-slate-50 dark:hover:bg-slate-700">
-            Browse Catalogue
+           class="px-4 py-2 rounded border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200 text-sm hover:bg-stone-100 dark:hover:bg-stone-800">
+            Book List
         </a>
     </div>
 </div>

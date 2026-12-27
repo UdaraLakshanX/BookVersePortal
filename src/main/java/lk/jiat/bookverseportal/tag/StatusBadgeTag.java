@@ -26,21 +26,21 @@ public class StatusBadgeTag extends TagSupport {
         String colorClasses;
 
         if (copies <= 0) {
-            statusText = "Out of Stock";
-            colorClasses = "bg-red-50 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300 dark:border-red-800";
+            statusText = "All Borrowed";
+            colorClasses = "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-900";
         } else if (copies <= 2) {
-            statusText = "Low Stock (" + copies + " left)";
-            colorClasses = "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300 dark:border-amber-800";
+            statusText = "Few Left (" + copies + ")";
+            colorClasses = "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900";
         } else {
-            statusText = "Available (" + copies + ")";
-            colorClasses = "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300 dark:border-emerald-800";
+            statusText = "On Shelf (" + copies + ")";
+            colorClasses = "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-900";
         }
 
         if (labelPrefix != null && !labelPrefix.trim().isEmpty()) {
             statusText = escapeHtml(labelPrefix.trim()) + ": " + statusText;
         }
 
-        String html = "<span class=\"inline-block px-2 py-0.5 text-xs font-medium rounded-full border "
+        String html = "<span class=\"inline-block px-2 py-0.5 text-xs font-medium rounded border "
                 + colorClasses + "\">" + statusText + "</span>";
 
         try {

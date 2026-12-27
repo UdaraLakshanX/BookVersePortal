@@ -5,72 +5,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><c:out value="${empty param.pageTitle ? 'Portal' : param.pageTitle}" /> - BookVerse</title>
+    <title><c:out value="${empty param.pageTitle ? 'Library' : param.pageTitle}" /> - BookVerse</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = { darkMode: 'class' };
     </script>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-100">
 
-<header class="bg-white border-b border-slate-200 dark:bg-slate-800 dark:border-slate-700">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <a href="${pageContext.request.contextPath}/index.jsp"
-           class="text-lg font-semibold text-slate-900 dark:text-white tracking-tight">
-            BookVerse
-        </a>
-
-        <nav class="flex flex-wrap items-center gap-1 sm:gap-2 text-sm">
+<div class="min-h-screen flex flex-col md:flex-row">
+    <aside class="w-full md:w-60 md:shrink-0 md:sticky md:top-0 md:h-screen bg-white dark:bg-stone-900 border-b md:border-b-0 md:border-r border-stone-200 dark:border-stone-800 flex flex-col">
+        <div class="px-5 py-4 md:py-5 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between md:block">
             <a href="${pageContext.request.contextPath}/index.jsp"
-               class="px-3 py-1.5 rounded-md ${param.activePage eq 'home' ? 'bg-indigo-50 text-indigo-700 font-medium dark:bg-indigo-900/40 dark:text-indigo-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'}">
+               class="text-xl font-bold text-emerald-900 dark:text-emerald-400">
+                BookVerse
+            </a>
+            <p class="hidden md:block text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                Academic Library Desk
+            </p>
+            <c:if test="${not empty sessionScope.loggedUser}">
+                <span class="md:hidden text-xs px-2 py-0.5 rounded border border-stone-200 bg-stone-100 text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300">
+                    <c:out value="${sessionScope.loggedUser.role}" />
+                </span>
+            </c:if>
+        </div>
+
+        <nav class="p-2 md:p-3 flex flex-row md:flex-col flex-wrap gap-1 text-sm md:flex-1">
+            <a href="${pageContext.request.contextPath}/index.jsp"
+               class="px-3 py-2 rounded border-l-2 ${param.activePage eq 'home' ? 'border-amber-600 bg-stone-100 text-emerald-900 font-medium dark:bg-stone-800 dark:text-emerald-300 dark:border-amber-500' : 'border-transparent text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'}">
                 Home
             </a>
             <a href="${pageContext.request.contextPath}/library?action=books"
-               class="px-3 py-1.5 rounded-md ${param.activePage eq 'books' ? 'bg-indigo-50 text-indigo-700 font-medium dark:bg-indigo-900/40 dark:text-indigo-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'}">
-                Catalogue
+               class="px-3 py-2 rounded border-l-2 ${param.activePage eq 'books' ? 'border-amber-600 bg-stone-100 text-emerald-900 font-medium dark:bg-stone-800 dark:text-emerald-300 dark:border-amber-500' : 'border-transparent text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'}">
+                Book List
             </a>
             <a href="${pageContext.request.contextPath}/library?action=preferences"
-               class="px-3 py-1.5 rounded-md ${param.activePage eq 'preferences' ? 'bg-indigo-50 text-indigo-700 font-medium dark:bg-indigo-900/40 dark:text-indigo-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'}">
-                Preferences
+               class="px-3 py-2 rounded border-l-2 ${param.activePage eq 'preferences' ? 'border-amber-600 bg-stone-100 text-emerald-900 font-medium dark:bg-stone-800 dark:text-emerald-300 dark:border-amber-500' : 'border-transparent text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'}">
+                Settings
             </a>
 
             <c:choose>
                 <c:when test="${not empty sessionScope.loggedUser}">
                     <a href="${pageContext.request.contextPath}/library?action=dashboard"
-                       class="px-3 py-1.5 rounded-md ${param.activePage eq 'dashboard' ? 'bg-indigo-50 text-indigo-700 font-medium dark:bg-indigo-900/40 dark:text-indigo-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'}">
-                        Dashboard
+                       class="px-3 py-2 rounded border-l-2 ${param.activePage eq 'dashboard' ? 'border-amber-600 bg-stone-100 text-emerald-900 font-medium dark:bg-stone-800 dark:text-emerald-300 dark:border-amber-500' : 'border-transparent text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'}">
+                        My Account
                     </a>
                     <c:if test="${sessionScope.loggedUser.role eq 'STAFF'}">
                         <a href="${pageContext.request.contextPath}/library?action=staff"
-                           class="px-3 py-1.5 rounded-md ${param.activePage eq 'staff' ? 'bg-indigo-50 text-indigo-700 font-medium dark:bg-indigo-900/40 dark:text-indigo-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'}">
-                            Staff Panel
+                           class="px-3 py-2 rounded border-l-2 ${param.activePage eq 'staff' ? 'border-amber-600 bg-stone-100 text-emerald-900 font-medium dark:bg-stone-800 dark:text-emerald-300 dark:border-amber-500' : 'border-transparent text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'}">
+                            Staff Desk
                         </a>
                     </c:if>
-                    <span class="hidden sm:inline-block h-4 w-px bg-slate-200 dark:bg-slate-600 mx-1"></span>
-                    <span class="px-2 py-1 text-xs text-slate-700 dark:text-slate-200">
-                        <c:out value="${sessionScope.loggedUser.fullName}" />
-                    </span>
-                    <span class="px-2 py-0.5 text-xs font-medium rounded-full border bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-700 dark:text-slate-200 dark:border-slate-600">
-                        <c:out value="${sessionScope.loggedUser.role}" />
-                    </span>
                     <a href="${pageContext.request.contextPath}/library?action=logout"
-                       class="px-3 py-1.5 rounded-md text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/30">
+                       class="md:hidden px-3 py-2 rounded border-l-2 border-transparent text-rose-700 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/40">
                         Logout
                     </a>
                 </c:when>
                 <c:otherwise>
                     <a href="${pageContext.request.contextPath}/login.jsp"
-                       class="px-3 py-1.5 rounded-md ${param.activePage eq 'login' ? 'bg-indigo-50 text-indigo-700 font-medium dark:bg-indigo-900/40 dark:text-indigo-300' : 'text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700'}">
+                       class="px-3 py-2 rounded border-l-2 ${param.activePage eq 'login' ? 'border-amber-600 bg-stone-100 text-emerald-900 font-medium dark:bg-stone-800 dark:text-emerald-300 dark:border-amber-500' : 'border-transparent text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'}">
                         Login
                     </a>
                     <a href="${pageContext.request.contextPath}/register.jsp"
-                       class="px-3 py-1.5 rounded-md bg-indigo-600 text-white hover:bg-indigo-700 font-medium">
+                       class="px-3 py-2 rounded border-l-2 ${param.activePage eq 'register' ? 'border-amber-600 bg-stone-100 text-emerald-900 font-medium dark:bg-stone-800 dark:text-emerald-300 dark:border-amber-500' : 'border-transparent text-stone-700 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-800'}">
                         Register
                     </a>
                 </c:otherwise>
             </c:choose>
         </nav>
-    </div>
-</header>
 
-<main class="max-w-6xl mx-auto px-4 py-8 flex-1 w-full">
+        <c:if test="${not empty sessionScope.loggedUser}">
+            <div class="hidden md:block p-4 border-t border-stone-200 dark:border-stone-800 text-xs">
+                <p class="font-medium text-stone-800 dark:text-stone-100 truncate">
+                    <c:out value="${sessionScope.loggedUser.fullName}" />
+                </p>
+                <div class="flex items-center justify-between gap-2 mt-1.5">
+                    <span class="px-1.5 py-0.5 rounded border border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950/50 dark:text-amber-300 font-medium">
+                        <c:out value="${sessionScope.loggedUser.role}" />
+                    </span>
+                    <a href="${pageContext.request.contextPath}/library?action=logout"
+                       class="text-rose-700 hover:underline dark:text-rose-400 font-medium">
+                        Logout
+                    </a>
+                </div>
+            </div>
+        </c:if>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+        <main class="max-w-5xl w-full mx-auto px-5 py-7 flex-1">
